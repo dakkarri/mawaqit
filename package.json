@@ -1,0 +1,9 @@
+{
+  "name": "mawaqit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prayer times calculated from the sun's position, with a next-prayer countdown and daily adhkar counters",
+  "scripts": { "test": "node test.js" },
+  "devDependencies": { "jsdom": "^24.0.0" },
+  "license": "MIT"
+}

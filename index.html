@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mawaqit — namaz vakitleri ve günün zikirleri</title>
+  <meta name="description" content="Üç dilli namaz vakti sayfası: güneş hesabıyla vakitler, sıradaki vakte geri sayım ve günlük zikir sayacı. HTML, CSS ve JavaScript, kütüphane yok.">
+  <meta name="theme-color" content="#f4f6f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="mark" aria-hidden="true">م</span>
+      <span>
+        <strong data-i18n="brand">Mawaqit</strong>
+        <small data-i18n="tagline">Namaz vakitleri ve günün zikirleri</small>
+      </span>
+    </a>
+    <div class="controls">
+      <label class="control">
+        <span data-i18n="city">Şehir</span>
+        <select id="citySelect"></select>
+      </label>
+      <label class="control">
+        <span data-i18n="method">Hesap yöntemi</span>
+        <select id="methodSelect"></select>
+      </label>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="ar">ع</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero card" aria-live="polite">
+      <div class="hero-copy">
+        <p class="kicker" data-i18n="nextPrayer">Sıradaki vakit</p>
+        <h1 id="nextName">—</h1>
+        <p class="hero-time"><span id="nextTime">—</span> <span class="countdown" id="countdown"></span></p>
+        <p class="hero-date" id="heroDate"></p>
+      </div>
+      <div class="day-nav">
+        <button type="button" class="btn btn-ghost" id="prevDay" data-i18n="prev">Önceki gün</button>
+        <button type="button" class="btn" id="todayBtn" data-i18n="today">Bugün</button>
+        <button type="button" class="btn btn-ghost" id="nextDay" data-i18n="next">Sonraki gün</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="timesTitle">Vakitler</h2>
+      <ul class="times" id="times"></ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="adhkarTitle">Günün zikirleri</h2>
+      <p class="muted" data-i18n="adhkarLead">Dokunarak sayın.</p>
+      <div class="adhkar" id="adhkar"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="demoNote">Portföy çalışması.</p>
+  </footer>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
